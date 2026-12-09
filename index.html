@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rassle Bets Index</title>
+  <title>Rassle Bets</title>
   <style>
     :root {
       --text: #111827;
@@ -17,7 +17,7 @@
     body {
       margin: 0;
       font-family: "Segoe UI", Arial, sans-serif;
-      background: #ffffff;
+      background: #eef2f8;
       color: var(--text);
       line-height: 1.45;
     }
@@ -29,37 +29,41 @@
     }
 
     .home-header {
-      background: #ffffff;
-      border: 1px solid var(--line);
+      background: radial-gradient(ellipse at center, #1c3767, #101b34);
+      border: 1px solid #a48649;
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       margin-bottom: 16px;
       text-align: center;
     }
 
-    .wwe-logo {
-      width: min(46vw, 230px);
-      max-width: 230px;
+    .rassle-logo {
+      width: min(100%, 650px);
       height: auto;
       display: block;
-      margin: 0 auto 10px;
+      margin: 0 auto;
       object-fit: contain;
     }
 
     .year-summary {
       display: grid;
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid var(--line);
+      gap: 12px;
+      background: #f8faff;
+      border: 1px solid #bdcbe0;
+      border-top: 3px solid #a48649;
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 16px;
+      padding: clamp(12px, 2vw, 20px);
+      margin-bottom: 22px;
     }
 
     .year-title {
       margin: 0;
-      font-size: 1.02rem;
+      font-size: 1.25rem;
       font-weight: 700;
+    }
+
+    .year-summary p {
+      margin: 0;
     }
 
     .year-grid {
@@ -69,13 +73,21 @@
     }
 
     .year-stat {
+      display: flex;
+      flex-direction: column;
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 10px;
-      text-align: center;
+      padding: 14px;
+      background: #edf3fc;
+    }
+
+    .year-stat.season-first {
+      border-color: #bb9958;
+      background: #fff7e5;
     }
 
     .player {
+      font-size: 1.65rem;
       font-weight: 700;
     }
 
@@ -87,6 +99,49 @@
     .record {
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    .payout-points {
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .winnings {
+      margin-top: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .winnings.positive { color: #166044; }
+    .winnings.negative { color: #9a302c; }
+
+    .won-events {
+      margin: 6px 0 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .archive details {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid #bdcbe0;
+      border-radius: 12px;
+      background: #e5edf8;
+    }
+
+    .archive summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .archive details .matches {
+      margin-top: 12px;
+    }
+
+    .events-title {
+      font-size: 1.25rem;
+      margin: 0 0 10px;
     }
 
     .matches {
@@ -212,41 +267,33 @@
       font-size: 0.9rem;
     }
 
+    .winnings-footnote {
+      margin: 6px 0 0;
+      font-size: 0.72rem;
+    }
+
     @media (max-width: 760px) {
       .year-grid {
         grid-template-columns: 1fr;
       }
     }
   </style>
+  <script src="data/payouts.js" defer></script>
+  <script src="standings.js" defer></script>
 </head>
 <body>
   <main class="container">
     <header class="home-header">
-      <img class="wwe-logo" src="assets/logos/WWE.png" alt="WWE logo">
+      <img class="rassle-logo" src="assets/logos/rassle-bets.png" width="2172" height="724" alt="MertFertGert Rassle Bets">
     </header>
 
-    <section class="year-summary" aria-label="Year summary">
-      <h2 class="year-title">2026 Running Tally</h2>
-      <div class="year-grid">
-        <article class="year-stat">
-          <div class="player">Fert</div>
-          <div class="total">427.8</div>
-          <div class="record">W-L-D: 2-3-1</div>
-        </article>
-        <article class="year-stat">
-          <div class="player">Gert</div>
-          <div class="total">418.8</div>
-          <div class="record">W-L-D: 4-2-0</div>
-        </article>
-        <article class="year-stat">
-          <div class="player">Mert</div>
-          <div class="total">375.4</div>
-          <div class="record">W-L-D: 0-2-4</div>
-        </article>
-      </div>
+    <section class="year-summary" data-wrestle-year="2026" aria-labelledby="season-title">
+      <h2 class="year-title" id="season-title">2026 Season</h2>
+      <div class="year-grid"></div>
     </section>
 
-    <section class="matches">
+    <h2 class="events-title">2026 Season Events</h2>
+    <section class="matches" data-current-events>
       <section class="match-card ec">
         <div class="card-head">
           <img class="event-logo" src="assets/logos/EC2026.png" alt="Elimination Chamber logo">
@@ -256,11 +303,7 @@
           <div><strong>Date:</strong> Saturday, February 28th, 2026</div>
           <div><strong>Location:</strong> Chicago, IL</div>
         </div>
-        <div class="scores">
-          <div><strong>Mert:</strong> 39 (Draw)</div>
-          <div><strong>Fert:</strong> 44 (Win)</div>
-          <div><strong>Gert:</strong> 20 (Loss)</div>
-        </div>
+        <div class="scores" data-payout-event="EC2026"></div>
         <p class="links"><a href="event_EC2026.html">Make Picks</a> | <a href="live_EC2026.html">Live Tracker</a></p>
       </section>
 
@@ -273,11 +316,7 @@
           <div><strong>Date:</strong> Saturday & Sunday, April 11th–12th, 2026</div>
           <div><strong>Location:</strong> Las Vegas, NV</div>
         </div>
-        <div class="scores">
-          <div><strong>Mert:</strong> 155 (Draw)</div>
-          <div><strong>Fert:</strong> 140 (Loss)</div>
-          <div><strong>Gert:</strong> 157 (Win)</div>
-        </div>
+        <div class="scores" data-payout-event="WM2026"></div>
         <p class="links"><a href="event_WM2026.html">Make Picks</a> | <a href="live_WM2026.html">Live Tracker</a></p>
       </section>
 
@@ -290,11 +329,7 @@
           <div><strong>Date:</strong> Saturday, May 9th, 2026</div>
           <div><strong>Location:</strong> Tampa Bay, FL</div>
         </div>
-        <div class="scores">
-          <div><strong>Mert:</strong> 67 (Loss)</div>
-          <div><strong>Fert:</strong> 83 (Draw)</div>
-          <div><strong>Gert:</strong> 85 (Win)</div>
-        </div>
+        <div class="scores" data-payout-event="BLSH2026"></div>
         <p class="links"><a href="event_BLSH2026.html">Make Picks</a> | <a href="live_BLSH2026.html">Live Tracker</a></p>
       </section>
 
@@ -307,11 +342,7 @@
           <div><strong>Date:</strong> Sunday, May 31st, 2026</div>
           <div><strong>Location:</strong> Turin, Italy</div>
         </div>
-        <div class="scores">
-          <div><strong>Mert:</strong> 56 (Draw)</div>
-          <div><strong>Fert:</strong> 55 (Loss)</div>
-          <div><strong>Gert:</strong> 80 (Win)</div>
-        </div>
+        <div class="scores" data-payout-event="CLASH2026"></div>
         <p class="links"><a href="event_CLASH2026.html">Make Picks</a> | <a href="live_CLASH2026.html">Live Tracker</a></p>
       </section>
 
@@ -324,24 +355,8 @@
           <div><strong>Date:</strong> Saturday, June 27, 2026</div>
           <div><strong>Location:</strong> Riyadh, Saudi Arabia</div>
         </div>
-        <div class="scores">
-          <div><strong>Mert:</strong> 71 (Loss)</div>
-          <div><strong>Fert:</strong> 75 (Loss)</div>
-          <div><strong>Gert:</strong> 94 (Win)</div>
-        </div>
+        <div class="scores" data-payout-event="NOC2026"></div>
         <p class="links"><a href="event_NOC2026.html">Make Picks</a> | <a href="live_NOC2026.html">Live Tracker</a></p>
-      </section>
-
-      <section class="match-card" style="border-color:#ef4444;background:#fff7f7;">
-        <div class="card-head">
-          <img class="event-logo" src="assets/logos/SNME2026.png" alt="Saturday Night's Main Event logo">
-          <h2 class="event-title">Saturday Night's Main Event</h2>
-        </div>
-        <div class="event-meta">
-          <div><strong>Date:</strong> Saturday, July 18th, 2026</div>
-          <div><strong>Location:</strong> New York, NY</div>
-        </div>
-        <p class="links"><a href="event_SNME202601.html">Make Picks</a> | <a href="live_SNME202601.html">Live Tracker</a></p>
       </section>
 
       <section class="match-card slam">
@@ -353,11 +368,7 @@
           <div><strong>Date:</strong> Saturday & Sunday, August 1st–2nd, 2026</div>
           <div><strong>Location:</strong> Minneapolis, MN</div>
         </div>
-        <div class="scores">
-          <div><strong>Mert:</strong> 112.4 (Draw)</div>
-          <div><strong>Fert:</strong> 155.8 (Win)</div>
-          <div><strong>Gert:</strong> 107.8 (Loss)</div>
-        </div>
+        <div class="scores" data-payout-event="SLAM2026"></div>
         <p class="links"><a href="event_SLAM2026.html">Event Results</a> | <a href="live_SLAM2026.html">Live Tracker</a></p>
       </section>
 
@@ -370,31 +381,19 @@
           <div><strong>Date:</strong> Sunday, September 6th, 2026</div>
           <div><strong>Location:</strong> New Orleans, LA</div>
         </div>
-        <div class="scores">
-          <div><strong>Gert:</strong> 74.50</div>
-          <div><strong>Fert:</strong> 57.75</div>
-          <div><strong>Mert:</strong> 28.67</div>
-        </div>
+        <div class="scores" data-payout-event="MITB2026"></div>
         <p class="links"><a href="event_MITB2026.html">Make Picks</a> | <a href="live_MITB2026.html">Live Tracker</a></p>
       </section>
       <section class="match-card" style="border-color:#849443;background:#fcfbf3">
         <div class="card-head"><img class="event-logo" src="assets/logos/CRJL2026.png" alt="Crown Jewel logo"><h2 class="event-title">Crown Jewel</h2></div>
         <div class="event-meta"><div><strong>Date:</strong> Saturday, November 7th, 2026</div><div><strong>Start:</strong> 12:00 EST</div><div><strong>Venue:</strong> Riyadh Season Stadium, Riyadh, Saudi Arabia</div></div>
-        <div class="scores">
-          <div><strong>Fert:</strong> 50.90</div>
-          <div><strong>Mert:</strong> 34.32</div>
-          <div><strong>Gert:</strong> 34.32</div>
-        </div>
+        <div class="scores" data-payout-event="CRJL2026"></div>
         <p class="links"><a href="event_CRJL2026.html">Make Picks</a> | <a href="live_CRJL2026.html">Live Tracker</a></p>
       </section>
       <section class="match-card" style="border-color:#F36F21;background:#f3f6fa" aria-label="Survivor Series">
         <div class="card-head"><img class="event-logo" src="assets/logos/SURV2026.png" alt="Survivor Series logo"><h2 class="event-title">Survivor Series</h2></div>
         <div class="event-meta"><div><strong>Date:</strong> Saturday, November 28th, 2026</div><div><strong>Start:</strong> 18:00 ET</div><div><strong>Venue:</strong> Daikin Park, Houston, TX, USA</div><div>4 matches · 50-point bank per player · Final</div></div>
-        <div class="scores">
-          <div><strong>Mert:</strong> 56.29 pts (2-2)</div>
-          <div><strong>Gert:</strong> 49.52 pts (3-1)</div>
-          <div><strong>Fert:</strong> 6.00 pts (1-3)</div>
-        </div>
+        <div class="scores" data-payout-event="SURV2026"></div>
         <p class="links"><a href="event_SURV2026.html">Event Results</a> | <a href="live_SURV2026.html">Live Tracker</a></p>
       </section>
       <section class="match-card" style="border-color:#E6E643;background:#122519;color:#FFFFFF" aria-label="Wrestlepalooza">
@@ -408,12 +407,16 @@
           <div><strong>Venue:</strong> RAC Arena, Perth, Western Australia, Australia</div>
           <div>5 matches · 60-point bank per player · Pending</div>
         </div>
+        <div class="scores" data-payout-event="WPLZ2026"></div>
         <p class="links"><a style="color:#A9EC6A" href="event_WPLZ2026.html">Make Picks</a> | <a style="color:#A9EC6A" href="live_WPLZ2026.html">Live Tracker</a></p>
       </section>
     </section>
 
+    <div class="archive" data-event-archive></div>
+
     <footer class="site-footer">
-      Last updated: August 3, 2026 (SummerSlam results posted)
+      Rassle Bets
+      <p class="winnings-footnote">Event winnings: 1st +$40, 2nd $0, 3rd −$40. Tied players split the combined amounts for the places they share.</p>
     </footer>
   </main>
 </body>

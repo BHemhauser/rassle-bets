@@ -580,6 +580,8 @@
     .live-status-line { color: #E5E5E5; text-align: center; padding: 8px; }
     .player-name, .player-stat dd { color: #E5E5E5; }
   </style>
+  <script src="data/payouts.js" defer></script>
+  <script src="standings.js" defer></script>
 </head>
 <body>
   <main class="container" data-event-id="MITB2026" data-bankroll="75">
@@ -763,6 +765,8 @@
   document.addEventListener("DOMContentLoaded", function () {
     const BELT_ASSET_VERSION = "mitb2026-20261007";
     const PLAYERS = ["Mert", "Fert", "Gert"];
+    const payoutEventId = "MITB2026";
+    const payoutEvent = payoutStandings.events.get(payoutEventId);
     const EVENT_ROWS = [
   {
     "publishToSite": "Y",
@@ -1233,7 +1237,7 @@
     }
 
     function formatPoints(value) {
-      return Number(value).toFixed(2);
+      return String(Math.round(Number(value)));
     }
 
     function normalizeName(value) {
@@ -1259,16 +1263,22 @@
         return;
       }
 
-      const maxScore = Math.max.apply(null, players.map(function (p) { return p.score; }));
-      leaderboardScoreboard.innerHTML = players.map(function (p) {
-        const isLeader = p.score === maxScore;
+      const showLeaders = payoutEvent?.finalMatches > 0 && !payoutEvent.missing.size;
+      const ranked = [...players].sort((a, b) => Number(b.score) - Number(a.score));
+      const maxScore = Number(ranked[0].score);
+      const leaderCount = ranked.filter(p => Number(p.score) === maxScore).length;
+      const badge = payoutEvent?.complete
+        ? (leaderCount > 1 ? "Joint winner" : "Winner")
+        : (leaderCount > 1 ? "Joint leader" : "Leader");
+      leaderboardScoreboard.innerHTML = ranked.map(function (p) {
+        const isLeader = showLeaders && Number(p.score) === maxScore;
         return (
           '<article class="player-card' + (isLeader ? ' leader' : '') + (p.overLimit ? ' over-limit' : '') + '" role="listitem" aria-label="' + p.player + ' leaderboard card">' +
             '<div class="player-card-head">' +
               '<h4 class="player-name">' + p.player + '</h4>' +
-              (isLeader ? '<span class="leader-badge">Leader</span>' : '') +
+              (isLeader ? '<span class="leader-badge">' + badge + '</span>' : '') +
             '</div>' +
-            '<div class="player-stat">Score</div><div class="player-score">' + formatPoints(p.score) + '</div>' +
+            '<div class="player-stat">Total Payout</div><div class="player-score">' + (!payoutEvent?.finalMatches || payoutEvent.missing.has(p.player) ? 'TBD' : p.score) + '</div>' +
             '<dl class="player-stats">' +
               '<div class="player-stat"><dt>W-L</dt><dd>' + p.wins + '-' + p.losses + '</dd></div>' +
               '<div class="player-stat"><dt>Total Wagered (pts)</dt><dd>' + formatPoints(p.totalWagered) + '</dd></div>' +
@@ -1336,7 +1346,6 @@
       PLAYERS.forEach(function (player) {
         playerTotals[player] = {
           player: player,
-          scoreInternal: 0,
           wins: 0,
           losses: 0,
           pending: 0,
@@ -1378,11 +1387,6 @@
               }
             }
 
-            selections.forEach(function (entry) {
-              if (entry.result === "W" || normalizeName(entry.wrestler) === normalizeName(matchState.winner)) {
-                playerTotals[player].scoreInternal += entry.wager + profitFromOdds(entry.wager, entry.odds);
-              }
-            });
           } else {
             selections.forEach(function (entry) {
               playerTotals[player].pending += entry.wager;
@@ -1394,11 +1398,11 @@
 
       return PLAYERS.map(function (player) {
         const totals = playerTotals[player];
-        const scoreResolved = Math.max(0, totals.scoreInternal);
+        const scoreResolved = (payoutEvent?.totals[player] ?? 0);
         const maxPossibleInternal = scoreResolved + totals.maxPossiblePending;
         return {
           player: totals.player,
-          score: scoreResolved,
+          score: Math.round(scoreResolved),
           wins: toWholeNumber(totals.wins),
           losses: toWholeNumber(totals.losses),
           pending: totals.pending,
@@ -1414,25 +1418,14 @@
       const names = Object.keys(groups);
       const totalMatches = names.length;
       let finalCount = 0;
-      let pendingCount = 0;
       names.forEach(function (name) {
         const matchState = computeMatchStatus(groups[name]);
         if (matchState.status === "final") {
           finalCount += 1;
-        } else {
-          pendingCount += 1;
         }
       });
 
-      let overall = "Pending";
-      if (finalCount === 0) {
-        overall = "Pending";
-      } else if (pendingCount === 0) {
-        overall = "Final";
-      } else {
-        overall = "Live";
-      }
-      statusLine.innerHTML = "<strong>Status:</strong> " + overall + " | <strong>Matches completed:</strong> " + finalCount + " / " + totalMatches;
+      statusLine.innerHTML = "<strong>Status:</strong> " + payoutStandings.eventStatus(payoutEvent) + " | <strong>Matches completed:</strong> " + (payoutEvent?.finalMatches ?? finalCount) + " / " + (payoutEvent?.matches.size ?? totalMatches);
     }
 
     function updateMatchCards(groups) {
@@ -1554,14 +1547,8 @@
             statusClass = "loss";
           }
 
-          let matchPayout = 0;
-          if (state.status === "final") {
-            selections.forEach(function (entry) {
-              if (entry.result === "W" || normalizeName(entry.wrestler) === normalizeName(state.winner)) {
-                matchPayout += entry.wager + profitFromOdds(entry.wager, entry.odds);
-              }
-            });
-          }
+          const payout = payoutStandings.matchPayout(payoutEventId, rows[0], player);
+          const payoutDisplay = payout === null ? "—" : String(Math.round(payout));
 
           const picksLines = selections.length
             ? selections.map(function (entry) {
@@ -1589,7 +1576,7 @@
             '<div class="picks-player">' + player + "</div>" +
             '<div class="picks-lines">' + picksLines + "</div>" +
             '<div class="picks-lines picks-wager">' + wagerLines + "</div>" +
-            '<div><div class="picks-status ' + statusClass + '">' + statusText + '</div><div class="picks-net">Payout: ' + formatPoints(matchPayout) + "</div></div>";
+            '<div><div class="picks-status ' + statusClass + '">' + statusText + '</div><div class="picks-net">Payout: ' + payoutDisplay + "</div></div>";
           picksGrid.appendChild(row);
         });
 

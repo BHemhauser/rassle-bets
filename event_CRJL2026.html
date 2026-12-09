@@ -608,6 +608,8 @@
     .btn-primary:hover {background:#F4EE9C;color:#101A12;}
       .match-toggle .wm-card-header {flex:1;min-width:0;}
   </style>
+  <script src="data/payouts.js" defer></script>
+  <script src="standings.js" defer></script>
 </head>
 <body>
   <main class="container" data-event-id="CRJL2026" data-bankroll="50">
@@ -626,6 +628,11 @@
       <a class="copy-btn btn-primary" href="event_CRJL2026.html">Make Picks</a>
       <a class="copy-btn btn-secondary" href="live_CRJL2026.html">Live Tracker</a>
     </nav>
+
+    <section class="summary-panel" aria-label="Event payout standings">
+      <h3 class="summary-title">Event Payout Standings</h3>
+      <div data-payout-event="CRJL2026"></div>
+    </section>
 
 
     <section class="controls" aria-label="Event tools">

@@ -71,6 +71,8 @@
       }
     }
   </style>
+  <script src="data/payouts.js" defer></script>
+  <script src="standings.js" defer></script>
 </head>
 <body>
   <div id="points-bar" class="points-bar" aria-live="polite" aria-label="Points summary bar">
@@ -110,6 +112,11 @@
       <a class="copy-btn btn-primary" href="event_EC2026.html">Make Picks</a>
       <a class="copy-btn btn-secondary" href="live_EC2026.html">Live Tracker</a>
     </nav>
+
+    <section class="summary-panel" aria-label="Event payout standings">
+      <h3 class="summary-title">Event Payout Standings</h3>
+      <div data-payout-event="EC2026"></div>
+    </section>
 
     <section class="controls" aria-label="Event tools">
       <input
@@ -152,21 +159,6 @@
       <div id="bankroll-warning" class="bankroll-warning" hidden>Over limit: total wager exceeds 60 point bankroll.</div>
     </section>
 
-    <section class="summary-panel results-panel" aria-live="polite">
-      <h3 class="summary-title">Results Summary</h3>
-      <div class="summary-grid">
-        <div class="summary-col">
-          <div class="summary-row"><strong>Net Profit/Loss:</strong> <span id="results-net">0.0</span></div>
-          <div class="summary-row"><strong>Wins:</strong> <span id="results-wins">0</span></div>
-        </div>
-        <div class="summary-col">
-          <div class="summary-row"><strong>Losses:</strong> <span id="results-losses">0</span></div>
-          <div class="summary-row"><strong>Pending:</strong> <span id="results-pending">0</span></div>
-        </div>
-      </div>
-      <div id="results-admin-warning" class="validation-message" hidden></div>
-      <div id="admin-note" class="validation-message" hidden>Update results by editing the CSV Result column (W/L) and regenerating the page.</div>
-    </section>
 
     <section class="matches">
       

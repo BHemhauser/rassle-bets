@@ -407,6 +407,8 @@
       }
     }
   </style>
+  <script src="data/payouts.js" defer></script>
+  <script src="standings.js" defer></script>
 </head>
 <body>
   <div id="points-bar" class="points-bar" aria-live="polite" aria-label="Points summary bar">
@@ -446,6 +448,11 @@
       <a class="copy-btn btn-primary" href="event_WM2026.html">Make Picks</a>
       <a class="copy-btn btn-secondary" href="live_WM2026.html">Live Tracker</a>
     </nav>
+
+    <section class="summary-panel" aria-label="Event payout standings">
+      <h3 class="summary-title">Event Payout Standings</h3>
+      <div data-payout-event="WM2026"></div>
+    </section>
 
     <section class="controls" aria-label="Event tools">
       <input id="player-name" class="player-input" type="text" placeholder="Player Name" autocomplete="name">

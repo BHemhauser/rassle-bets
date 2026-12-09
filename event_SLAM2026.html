@@ -464,6 +464,8 @@
       font-weight: 600;
     }
   </style>
+  <script src="data/payouts.js" defer></script>
+  <script src="standings.js" defer></script>
 </head>
 <body>
   <main class="container" data-event-id="SLAM2026" data-bankroll="125">
@@ -483,34 +485,9 @@
       <a class="copy-btn btn-secondary" href="live_SLAM2026.html">Live Tracker</a>
     </nav>
 
-    <section class="summary-panel" aria-label="Final SummerSlam results">
-      <h3 class="summary-title">Final SummerSlam Results</h3>
-      <div class="final-results-grid">
-        <article class="final-player-card winner">
-          <div class="final-rank">1st Place</div>
-          <div class="final-player-name">Fert</div>
-          <div class="final-stat"><span>Total Wagered</span><strong>125</strong></div>
-          <div class="final-stat"><span>Final Return</span><strong>155.8</strong></div>
-          <div class="final-stat"><span>Net</span><strong>+30.8</strong></div>
-          <div class="final-stat"><span>W-L</span><strong>8-4</strong></div>
-        </article>
-        <article class="final-player-card">
-          <div class="final-rank">2nd Place</div>
-          <div class="final-player-name">Mert</div>
-          <div class="final-stat"><span>Total Wagered</span><strong>125</strong></div>
-          <div class="final-stat"><span>Final Return</span><strong>112.4</strong></div>
-          <div class="final-stat"><span>Net</span><strong>-12.6</strong></div>
-          <div class="final-stat"><span>W-L</span><strong>7-6</strong></div>
-        </article>
-        <article class="final-player-card">
-          <div class="final-rank">3rd Place</div>
-          <div class="final-player-name">Gert</div>
-          <div class="final-stat"><span>Total Wagered</span><strong>125</strong></div>
-          <div class="final-stat"><span>Final Return</span><strong>107.8</strong></div>
-          <div class="final-stat"><span>Net</span><strong>-17.2</strong></div>
-          <div class="final-stat"><span>W-L</span><strong>8-4</strong></div>
-        </article>
-      </div>
+    <section class="summary-panel" aria-label="Event payout standings">
+      <h3 class="summary-title">Event Payout Standings</h3>
+      <div data-payout-event="SLAM2026"></div>
     </section>
 
     <section class="match-controls" aria-label="Match controls">

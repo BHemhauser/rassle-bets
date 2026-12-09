@@ -516,6 +516,8 @@
       }
     }
   </style>
+  <script src="data/payouts.js" defer></script>
+  <script src="standings.js" defer></script>
 </head>
 <body>
   <main class="container">
@@ -718,6 +720,8 @@
   document.addEventListener("DOMContentLoaded", function () {
     const BELT_ASSET_VERSION = "slam2026-belts-20260728";
     const PLAYERS = ["Mert", "Fert", "Gert"];
+    const payoutEventId = "SLAM2026";
+    const payoutEvent = payoutStandings.events.get(payoutEventId);
     const EVENT_ROWS = [
       { matchCode: "SLAM01", match: "Three-man Tag Match", night: "Night 1", wrestler: "Usos & Fatu", odds: "-300", result: "L", totalPlayerPoints: 125, titleBeltImage: "", MertWager: 0, FertWager: 9, GertWager: 10 },
       { matchCode: "SLAM01", match: "Three-man Tag Match", night: "Night 1", wrestler: "Keys, Knight, Sikoa", odds: "200", result: "W", totalPlayerPoints: 125, titleBeltImage: "", MertWager: 10, FertWager: 0, GertWager: 0 },
@@ -753,11 +757,7 @@
     const statusLine = document.querySelector(".live-status-line");
 
     function formatNumber(value) {
-      const num = Number(value);
-      if (!Number.isFinite(num)) return "0";
-      const rounded = Math.round(num * 10) / 10;
-      if (Number.isInteger(rounded)) return String(rounded);
-      return rounded.toFixed(1);
+      return String(Math.round(Number(value)));
     }
 
     function toWholeNumber(value) {
@@ -789,16 +789,22 @@
         return;
       }
 
-      const maxScore = players.reduce(function (max, p) { return Math.max(max, p.scoreValue); }, 0);
-      leaderboardScoreboard.innerHTML = players.map(function (p) {
-        const isLeader = p.scoreValue === maxScore;
+      const showLeaders = payoutEvent?.finalMatches > 0 && !payoutEvent.missing.size;
+      const ranked = [...players].sort((a, b) => Number(b.score) - Number(a.score));
+      const maxScore = Number(ranked[0].score);
+      const leaderCount = ranked.filter(p => Number(p.score) === maxScore).length;
+      const badge = payoutEvent?.complete
+        ? (leaderCount > 1 ? "Joint winner" : "Winner")
+        : (leaderCount > 1 ? "Joint leader" : "Leader");
+      leaderboardScoreboard.innerHTML = ranked.map(function (p) {
+        const isLeader = showLeaders && Number(p.score) === maxScore;
         return (
           '<article class="player-card' + (isLeader ? ' leader' : '') + (p.overLimit ? ' over-limit' : '') + '" role="listitem" aria-label="' + p.player + ' leaderboard card">' +
             '<div class="player-card-head">' +
               '<h4 class="player-name">' + p.player + '</h4>' +
-              (isLeader ? '<span class="leader-badge">Leader</span>' : '') +
+              (isLeader ? '<span class="leader-badge">' + badge + '</span>' : '') +
             '</div>' +
-            '<div class="player-score">' + p.score + '</div>' +
+            '<div class="player-score">' + (!payoutEvent?.finalMatches || payoutEvent.missing.has(p.player) ? 'TBD' : p.score) + '</div>' +
             '<dl class="player-stats">' +
               '<div class="player-stat"><dt>W-L</dt><dd>' + p.wins + '-' + p.losses + '</dd></div>' +
               '<div class="player-stat"><dt>Total Wagered</dt><dd>' + p.totalWagered + '</dd></div>' +
@@ -869,7 +875,6 @@
       PLAYERS.forEach(function (player) {
         playerTotals[player] = {
           player: player,
-          scoreInternal: 0,
           wins: 0,
           losses: 0,
           pending: 0,
@@ -911,11 +916,6 @@
               }
             }
 
-            selections.forEach(function (entry) {
-              if (entry.result === "W" || normalizeName(entry.wrestler) === normalizeName(matchState.winner)) {
-                playerTotals[player].scoreInternal += entry.wager + profitFromOdds(entry.wager, entry.odds);
-              }
-            });
           } else {
             selections.forEach(function (entry) {
               playerTotals[player].pending += entry.wager;
@@ -927,11 +927,11 @@
 
       return PLAYERS.map(function (player) {
         const totals = playerTotals[player];
-        const scoreResolved = Math.max(0, totals.scoreInternal);
+        const scoreResolved = (payoutEvent?.totals[player] ?? 0);
         const maxPossibleInternal = scoreResolved + totals.maxPossiblePending;
         return {
           player: totals.player,
-          scoreValue: scoreResolved,
+          scoreValue: Math.round(scoreResolved),
           score: formatNumber(scoreResolved),
           wins: toWholeNumber(totals.wins),
           losses: toWholeNumber(totals.losses),
@@ -956,25 +956,14 @@
       const names = Object.keys(groups);
       const totalMatches = names.length;
       let finalCount = 0;
-      let pendingCount = 0;
       names.forEach(function (name) {
         const matchState = computeMatchStatus(groups[name]);
         if (matchState.status === "final") {
           finalCount += 1;
-        } else {
-          pendingCount += 1;
         }
       });
 
-      let overall = "Pending";
-      if (finalCount === 0) {
-        overall = "Pending";
-      } else if (pendingCount === 0) {
-        overall = "Final";
-      } else {
-        overall = "Live";
-      }
-      statusLine.innerHTML = "<strong>Status:</strong> " + overall + " | <strong>Matches completed:</strong> " + finalCount + " / " + totalMatches;
+      statusLine.innerHTML = "<strong>Status:</strong> " + payoutStandings.eventStatus(payoutEvent) + " | <strong>Matches completed:</strong> " + (payoutEvent?.finalMatches ?? finalCount) + " / " + (payoutEvent?.matches.size ?? totalMatches);
     }
 
     function updateMatchCards(groups) {
@@ -1099,15 +1088,8 @@
             statusClass = "loss";
           }
 
-          let matchNet = 0;
-          if (state.status === "final") {
-            selections.forEach(function (entry) {
-              if (entry.result === "W" || normalizeName(entry.wrestler) === normalizeName(state.winner)) {
-                matchNet += entry.wager + profitFromOdds(entry.wager, entry.odds);
-              }
-            });
-          }
-          const matchReturnDisplay = formatNumber(matchNet);
+          const payout = payoutStandings.matchPayout(payoutEventId, rows[0], player);
+          const payoutDisplay = payout === null ? "—" : String(Math.round(payout));
 
           const picksLines = selections.length
             ? selections.map(function (entry) {
@@ -1135,7 +1117,7 @@
             '<div class="picks-player">' + player + "</div>" +
             '<div class="picks-lines">' + picksLines + "</div>" +
             '<div class="picks-lines picks-wager">' + wagerLines + "</div>" +
-            '<div><div class="picks-status ' + statusClass + '">' + statusText + '</div><div class="picks-net">Return: ' + matchReturnDisplay + "</div></div>";
+            '<div><div class="picks-status ' + statusClass + '">' + statusText + '</div><div class="picks-net">Payout: ' + payoutDisplay + "</div></div>";
           picksGrid.appendChild(row);
         });
 
