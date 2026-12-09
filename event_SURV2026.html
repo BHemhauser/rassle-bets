@@ -619,64 +619,75 @@
         <div class="event-summary-line">Daikin Park, Houston, TX, USA</div>
         <div class="event-summary-line">18:00 ET</div>
       </div>
-      <div class="live-status-line"><strong>Status:</strong> Pending | <strong>Matches completed:</strong> 0 / 4</div>
+      <div class="live-status-line"><strong>Status:</strong> Final | <strong>Matches completed:</strong> 4 / 4</div>
     </header>
 
     <nav class="page-nav" aria-label="Page navigation">
       <a class="copy-btn btn-secondary" href="index.html">Home</a>
-      <a class="copy-btn btn-primary" href="event_SURV2026.html">Make Picks</a>
+      <a class="copy-btn btn-primary" href="event_SURV2026.html">Event Results</a>
       <a class="copy-btn btn-secondary" href="live_SURV2026.html">Live Tracker</a>
     </nav>
 
 
-    <section class="controls" aria-label="Event tools">
-      <input id="player-name" class="player-input" type="text" placeholder="Player Name: Mert, Fert, or Gert" list="players" aria-label="Player Name" autocomplete="name">
-      <input id="wrestler-search" class="search-input" type="search" placeholder="Search wrestlers..." autocomplete="off">
-    <datalist id="players"><option value="Mert"><option value="Fert"><option value="Gert"></datalist></section>
 
     <section class="match-controls" aria-label="Match controls">
       <button id="expand-all" class="copy-btn btn-secondary" type="button">Expand all</button>
       <button id="collapse-all" class="copy-btn btn-secondary" type="button">Collapse all</button>
     </section>
 
-    <section class="summary-panel" aria-live="polite">
-      <h3 class="summary-title">Your Picks Summary</h3>
-      <div class="summary-grid">
-        <div class="summary-col">
-          <div class="summary-row"><strong>Total Points Available:</strong> <span id="total-available">50</span></div>
-          <div class="summary-row"><strong>Total Wagered:</strong> <span id="total-wagered">0.0</span></div>
-          <div class="summary-row"><strong>Remaining Points:</strong> <span id="remaining-points">50.0</span></div>
-          <div class="summary-row"><strong>Matches Not Wagered On:</strong> <span id="matches-not-wagered">0</span></div>
-        </div>
-        <div class="summary-col">
-          <div class="summary-row"><strong>Avg Wager Remaining:</strong> <span id="avg-wager-remaining">N/A</span></div>
-          <div class="summary-row"><strong>Total Potential Profit:</strong> <span id="total-profit">0.0</span></div>
-          <div class="summary-row"><strong>Total Potential Return:</strong> <span id="total-return">0.0</span></div>
-        </div>
+    <section class="summary-panel leaderboard-panel">
+      <h3 class="summary-title">Final Standings</h3>
+      <div class="scoreboard">
+        <article class="player-card leader">
+          <div class="player-card-head"><h4 class="player-name">Mert</h4><span class="leader-badge">Winner</span></div>
+          <div class="player-stat">Total Payout</div><div class="player-score">56.29</div>
+          <dl class="player-stats"><div class="player-stat"><dt>W-L</dt><dd>2-2</dd></div></dl>
+        </article>
+        <article class="player-card">
+          <div class="player-card-head"><h4 class="player-name">Gert</h4></div>
+          <div class="player-stat">Total Payout</div><div class="player-score">49.52</div>
+          <dl class="player-stats"><div class="player-stat"><dt>W-L</dt><dd>3-1</dd></div></dl>
+        </article>
+        <article class="player-card">
+          <div class="player-card-head"><h4 class="player-name">Fert</h4></div>
+          <div class="player-stat">Total Payout</div><div class="player-score">6.00</div>
+          <dl class="player-stats"><div class="player-stat"><dt>W-L</dt><dd>1-3</dd></div></dl>
+        </article>
       </div>
-      <div id="validation-message" class="validation-message" hidden></div>
-      <div id="bankroll-warning" class="bankroll-warning" hidden>Over limit: total wager exceeds 50 point bankroll.</div>
+      <p>See the live tracker for each player’s picks and match payouts.</p>
     </section>
-    <section class="summary-panel"><h3 class="summary-title">Wagering Rules</h3><p>Allocate all 50 points. Wager at least 5 points per selection, no more than 25 points per match, and on no more than half of each match’s participants (rounded down). Each match has one winning outcome.</p><p>Recorded wagers are shown for reference. Enter your own picks below to calculate potential returns.</p></section>
-    <section class="matches"><section class="match-card" data-night="Night 1" data-match-code="SURV01"><button class="match-toggle" type="button" aria-expanded="true"><div class="wm-card-header"><div class="wm-card-title-wrap"><h2 class="match-title">Women&#x27;s War Games</h2></div></div><span class="toggle-icon" aria-hidden="true">▾</span></button><div class="match-body"><div class="wm-competitors"><div class="wrestler" data-match="Women&#x27;s War Games" data-match-code="SURV01" data-odds="-500" data-result="" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Team Charlotte</span></span></div><div class="odds">Odds: -500</div><div class="recorded-wagers">Recorded: Fert 5 pts · Gert 10 pts</div><div class="wager-row"><label class="wager-label" for="wager-1">Wager (pts)</label><input id="wager-1" class="wager-input" type="number" min="0" max="25" step="0.5" value="" placeholder="0" aria-label="Wager for Team Charlotte"></div></div><div class="wm-vs">vs</div><div class="wrestler" data-match="Women&#x27;s War Games" data-match-code="SURV01" data-odds="300" data-result="" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Team Jade</span></span></div><div class="odds">Odds: +300</div><div class="recorded-wagers">Recorded: Mert 15 pts</div><div class="wager-row"><label class="wager-label" for="wager-2">Wager (pts)</label><input id="wager-2" class="wager-input" type="number" min="0" max="25" step="0.5" value="" placeholder="0" aria-label="Wager for Team Jade"></div></div></div><div class="wm-card-footer"><span class="match-status match-rules-footer">Status: Pending • Max 25 • Pick 1 of 2</span></div></div></section><section class="match-card" data-night="Night 1" data-match-code="SURV02"><button class="match-toggle" type="button" aria-expanded="true"><div class="wm-card-header"><div class="wm-card-title-wrap"><h2 class="match-title">Women&#x27;s World Championship</h2></div></div><span class="toggle-icon" aria-hidden="true">▾</span></button><div class="match-body"><div class="wm-competitors"><div class="wrestler" data-match="Women&#x27;s World Championship" data-match-code="SURV02" data-odds="-500" data-result="" data-current-champ="Y"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Liv Morgan</span><span class="belt-slot"><img class="belt-icon" src="assets/belts/Womens_World.png" alt="Current champion belt"></span></span></div><div class="odds">Odds: -500</div><div class="recorded-wagers">Recorded: Gert 15 pts</div><div class="wager-row"><label class="wager-label" for="wager-3">Wager (pts)</label><input id="wager-3" class="wager-input" type="number" min="0" max="25" step="0.5" value="" placeholder="0" aria-label="Wager for Liv Morgan"></div></div><div class="wm-vs">vs</div><div class="wrestler" data-match="Women&#x27;s World Championship" data-match-code="SURV02" data-odds="300" data-result="" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Becky Lynch</span></span></div><div class="odds">Odds: +300</div><div class="recorded-wagers">Recorded: Mert 10 pts · Fert 10 pts</div><div class="wager-row"><label class="wager-label" for="wager-4">Wager (pts)</label><input id="wager-4" class="wager-input" type="number" min="0" max="25" step="0.5" value="" placeholder="0" aria-label="Wager for Becky Lynch"></div></div></div><div class="wm-card-footer"><span class="match-status match-rules-footer">Status: Pending • Max 25 • Pick 1 of 2</span></div></div></section><section class="match-card" data-night="Night 1" data-match-code="SURV03"><button class="match-toggle" type="button" aria-expanded="true"><div class="wm-card-header"><div class="wm-card-title-wrap"><h2 class="match-title">Survivor Series</h2></div></div><span class="toggle-icon" aria-hidden="true">▾</span></button><div class="match-body"><div class="wm-competitors"><div class="wrestler" data-match="Survivor Series" data-match-code="SURV03" data-odds="-135" data-result="" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Team USA</span></span><span aria-hidden="true" style="margin-left: 0.35em">🇺🇸</span></div><div class="odds">Odds: -135</div><div class="recorded-wagers">Recorded: Mert 15 pts</div><div class="wager-row"><label class="wager-label" for="wager-5">Wager (pts)</label><input id="wager-5" class="wager-input" type="number" min="0" max="25" step="0.5" value="" placeholder="0" aria-label="Wager for Team USA"></div></div><div class="wm-vs">vs</div><div class="wrestler" data-match="Survivor Series" data-match-code="SURV03" data-odds="-105" data-result="" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Team Mexico</span></span><span aria-hidden="true" style="margin-left: 0.35em">🇲🇽</span></div><div class="odds">Odds: -105</div><div class="recorded-wagers">Recorded: Fert 15 pts · Gert 10 pts</div><div class="wager-row"><label class="wager-label" for="wager-6">Wager (pts)</label><input id="wager-6" class="wager-input" type="number" min="0" max="25" step="0.5" value="" placeholder="0" aria-label="Wager for Team Mexico"></div></div></div><div class="wm-card-footer"><span class="match-status match-rules-footer">Status: Pending • Max 25 • Pick 1 of 2</span></div></div></section><section class="match-card" data-night="Night 1" data-match-code="SURV04"><button class="match-toggle" type="button" aria-expanded="true"><div class="wm-card-header"><div class="wm-card-title-wrap"><h2 class="match-title">Men&#x27;s War Games</h2></div></div><span class="toggle-icon" aria-hidden="true">▾</span></button><div class="match-body"><div class="wm-competitors"><div class="wrestler" data-match="Men&#x27;s War Games" data-match-code="SURV04" data-odds="170" data-result="" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">The Bloodline</span></span></div><div class="odds">Odds: +170</div><div class="recorded-wagers">Recorded: Mert 10 pts</div><div class="wager-row"><label class="wager-label" for="wager-7">Wager (pts)</label><input id="wager-7" class="wager-input" type="number" min="0" max="25" step="0.5" value="" placeholder="0" aria-label="Wager for The Bloodline"></div></div><div class="wm-vs">vs</div><div class="wrestler" data-match="Men&#x27;s War Games" data-match-code="SURV04" data-odds="-250" data-result="" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">946</span></span></div><div class="odds">Odds: -250</div><div class="recorded-wagers">Recorded: Fert 20 pts · Gert 15 pts</div><div class="wager-row"><label class="wager-label" for="wager-8">Wager (pts)</label><input id="wager-8" class="wager-input" type="number" min="0" max="25" step="0.5" value="" placeholder="0" aria-label="Wager for 946"></div></div></div><div class="wm-card-footer"><span class="match-status match-rules-footer">Status: Pending • Max 25 • Pick 1 of 2</span></div></div></section></section>
-<section class="bottom-actions" aria-label="Submission actions">
-      <div class="commit-meta">Total Wagered: <strong><span id="commit-total-wagered">0.0</span> / <span id="commit-bankroll">50</span></strong></div>
-      <button id="submit-picks" class="copy-btn btn-primary" type="button">Submit Picks</button>
-      <button id="download-picks" class="copy-btn btn-secondary" type="button" hidden>Download Picks</button>
-      <button id="copy-picks-summary" class="copy-btn btn-secondary" type="button" hidden>Copy Picks Summary</button>
-      <div id="submit-feedback" class="submit-feedback" hidden></div>
-    </section>
+    <section class="matches"><section class="match-card" data-night="Night 1" data-match-code="SURV01"><button class="match-toggle" type="button" aria-expanded="true"><div class="wm-card-header"><div class="wm-card-title-wrap"><h2 class="match-title">Women&#x27;s War Games</h2></div></div><span class="toggle-icon" aria-hidden="true">▾</span></button><div class="match-body"><div class="wm-competitors"><div class="wrestler" data-match="Women&#x27;s War Games" data-match-code="SURV01" data-odds="-500" data-result="W" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Team Charlotte</span><span class="result-pill">Winner</span></span></div><div class="odds">Odds: -500</div><div class="recorded-wagers">Recorded: Fert 5 pts · Gert 10 pts</div></div><div class="wm-vs">vs</div><div class="wrestler" data-match="Women&#x27;s War Games" data-match-code="SURV01" data-odds="300" data-result="L" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Team Jade</span></span></div><div class="odds">Odds: +300</div><div class="recorded-wagers">Recorded: Mert 15 pts</div></div></div><div class="wm-card-footer"><span class="match-status match-rules-footer">Status: Final • Max 25 • Pick 1 of 2</span></div></div></section><section class="match-card" data-night="Night 1" data-match-code="SURV02"><button class="match-toggle" type="button" aria-expanded="true"><div class="wm-card-header"><div class="wm-card-title-wrap"><h2 class="match-title">Women&#x27;s World Championship</h2></div></div><span class="toggle-icon" aria-hidden="true">▾</span></button><div class="match-body"><div class="wm-competitors"><div class="wrestler" data-match="Women&#x27;s World Championship" data-match-code="SURV02" data-odds="-500" data-result="W" data-current-champ="Y"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Liv Morgan</span><span class="result-pill">Winner</span><span class="belt-slot"><img class="belt-icon" src="assets/belts/Womens_World.png" alt="Current champion belt"></span></span></div><div class="odds">Odds: -500</div><div class="recorded-wagers">Recorded: Gert 15 pts</div></div><div class="wm-vs">vs</div><div class="wrestler" data-match="Women&#x27;s World Championship" data-match-code="SURV02" data-odds="300" data-result="L" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Becky Lynch</span></span></div><div class="odds">Odds: +300</div><div class="recorded-wagers">Recorded: Mert 10 pts · Fert 10 pts</div></div></div><div class="wm-card-footer"><span class="match-status match-rules-footer">Status: Final • Max 25 • Pick 1 of 2</span></div></div></section><section class="match-card" data-night="Night 1" data-match-code="SURV03"><button class="match-toggle" type="button" aria-expanded="true"><div class="wm-card-header"><div class="wm-card-title-wrap"><h2 class="match-title">Survivor Series</h2></div></div><span class="toggle-icon" aria-hidden="true">▾</span></button><div class="match-body"><div class="wm-competitors"><div class="wrestler" data-match="Survivor Series" data-match-code="SURV03" data-odds="-135" data-result="L" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Team USA</span></span><span aria-hidden="true" style="margin-left: 0.35em">🇺🇸</span></div><div class="odds">Odds: -135</div><div class="recorded-wagers">Recorded: Mert 15 pts</div></div><div class="wm-vs">vs</div><div class="wrestler" data-match="Survivor Series" data-match-code="SURV03" data-odds="-105" data-result="W" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">Team Mexico</span><span class="result-pill">Winner</span></span><span aria-hidden="true" style="margin-left: 0.35em">🇲🇽</span></div><div class="odds">Odds: -105</div><div class="recorded-wagers">Recorded: Fert 15 pts · Gert 10 pts</div></div></div><div class="wm-card-footer"><span class="match-status match-rules-footer">Status: Final • Max 25 • Pick 1 of 2</span></div></div></section><section class="match-card" data-night="Night 1" data-match-code="SURV04"><button class="match-toggle" type="button" aria-expanded="true"><div class="wm-card-header"><div class="wm-card-title-wrap"><h2 class="match-title">Men&#x27;s War Games</h2></div></div><span class="toggle-icon" aria-hidden="true">▾</span></button><div class="match-body"><div class="wm-competitors"><div class="wrestler" data-match="Men&#x27;s War Games" data-match-code="SURV04" data-odds="170" data-result="W" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">The Bloodline</span><span class="result-pill">Winner</span></span></div><div class="odds">Odds: +170</div><div class="recorded-wagers">Recorded: Mert 10 pts</div></div><div class="wm-vs">vs</div><div class="wrestler" data-match="Men&#x27;s War Games" data-match-code="SURV04" data-odds="-250" data-result="L" data-current-champ="N"><div class="wrestler-main"><span class="name"><span class="wrestler-name">946</span></span></div><div class="odds">Odds: -250</div><div class="recorded-wagers">Recorded: Fert 20 pts · Gert 15 pts</div></div></div><div class="wm-card-footer"><span class="match-status match-rules-footer">Status: Final • Max 25 • Pick 1 of 2</span></div></div></section></section>
+
 
 
   </main>
 
-  <script src="app.js" defer></script>
-  <script>document.addEventListener('DOMContentLoaded', function () {
-    function updateUnknownReturns() {
-      const unknown = Array.from(document.querySelectorAll('.wager-input')).some(function (input) { return Number(input.value) > 0 && !input.closest('.wrestler').getAttribute('data-odds'); });
-      if (unknown) { document.getElementById('total-profit').textContent = 'TBD'; document.getElementById('total-return').textContent = 'TBD'; }
+  <script>
+    const cards = Array.from(document.querySelectorAll(".match-card"));
+    function setExpanded(card, expanded) {
+      const toggle = card.querySelector(".match-toggle");
+      const body = card.querySelector(".match-body");
+      if (!toggle || !body) return;
+      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      body.hidden = !expanded;
     }
-    document.querySelectorAll('.wager-input').forEach(function (input) { input.addEventListener('input', function () { queueMicrotask(updateUnknownReturns); }); input.addEventListener('change', function () { queueMicrotask(updateUnknownReturns); }); });
-  });</script>
+
+    cards.forEach(function (card) {
+      const toggle = card.querySelector(".match-toggle");
+      setExpanded(card, true);
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          setExpanded(card, !expanded);
+        });
+      }
+    });
+
+    const expandAll = document.getElementById("expand-all");
+    const collapseAll = document.getElementById("collapse-all");
+    if (expandAll) expandAll.addEventListener("click", function () { cards.forEach(function (c) { setExpanded(c, true); }); });
+    if (collapseAll) collapseAll.addEventListener("click", function () { cards.forEach(function (c) { setExpanded(c, false); }); });
+
+  </script>
 </body>
 </html>
