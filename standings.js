@@ -89,6 +89,61 @@
       '</strong></div>' + summary;
   }
 
+  function renderSeason(grid, completed, names, winningsLabel) {
+    const cashByPlace = [40, 0, -40];
+    const standings = players.map(player => {
+      const eventsWon = [];
+      let total = 0;
+      let cash = 0;
+      let losses = 0;
+      for (const [id, event] of completed) {
+        total += event.totals[player];
+        const { rank } = event.standings.find(entry => entry.player === player);
+        if (rank === 1) eventsWon.push(names.get(id) ?? id);
+        if (rank === players.length) losses++;
+        const tiedCount = event.standings.filter(entry => entry.rank === rank).length;
+        const sharedCash = cashByPlace.slice(rank - 1, rank - 1 + tiedCount)
+          .reduce((sum, amount) => sum + amount, 0);
+        cash += sharedCash / tiedCount;
+      }
+      const ties = completed.length - eventsWon.length - losses;
+      return { player, score: Math.round(total), eventsWon, losses, ties, cash };
+    }).sort((a, b) => b.eventsWon.length - a.eventsWon.length || b.score - a.score);
+
+    for (const [index, entry] of standings.entries()) {
+      const previous = standings[index - 1];
+      entry.rank = previous?.eventsWon.length === entry.eventsWon.length && previous.score === entry.score
+        ? previous.rank : index + 1;
+    }
+
+    grid.replaceChildren();
+    for (const { player, score, rank, eventsWon, losses, ties, cash } of standings) {
+      const card = document.createElement("article");
+      card.className = "year-stat" + (completed.length && rank === 1 ? " season-first" : "");
+      const winnings = (cash > 0 ? "+" : cash < 0 ? "−" : "") + "$" + Math.abs(cash);
+      card.innerHTML =
+        '<div class="player">' + (completed.length ? rank + '. ' : '') + player + '</div>' +
+        '<div class="total" title="Wins, losses, ties">' + [eventsWon.length, losses, ties].join("-") + '</div>' +
+        '<div class="winnings ' + (cash > 0 ? 'positive' : cash < 0 ? 'negative' : '') + '">' +
+        winnings + '</div><div class="record">' + winningsLabel + '</div>';
+      if (eventsWon.length) {
+        const list = document.createElement("ul");
+        list.className = "won-events";
+        for (const name of eventsWon) {
+          const item = document.createElement("li");
+          item.textContent = name;
+          list.append(item);
+        }
+        card.append(list);
+      }
+      const points = document.createElement("div");
+      points.className = "record payout-points";
+      points.textContent = score + " payout pts";
+      card.append(points);
+      grid.append(card);
+    }
+  }
+
   const seasonPanel = document.querySelector("[data-wrestle-year]");
   if (seasonPanel) {
     const year = seasonPanel.dataset.wrestleYear;
@@ -127,60 +182,33 @@
       }
     }
 
-    const completed = [...events].filter(([, event]) =>
-      event.complete && event.years.size === 1 && event.years.has(year));
-    const cashByPlace = [40, 0, -40];
-    const standings = players.map(player => {
-      const eventsWon = [];
-      let total = 0;
-      let cash = 0;
-      let losses = 0;
-      for (const [id, event] of completed) {
-        total += event.totals[player];
-        const { rank } = event.standings.find(entry => entry.player === player);
-        if (rank === 1) eventsWon.push(names.get(id) ?? id);
-        if (rank === players.length) losses++;
-        const tiedCount = event.standings.filter(entry => entry.rank === rank).length;
-        const sharedCash = cashByPlace.slice(rank - 1, rank - 1 + tiedCount)
-          .reduce((sum, amount) => sum + amount, 0);
-        cash += sharedCash / tiedCount;
-      }
-      const ties = completed.length - eventsWon.length - losses;
-      return { player, score: Math.round(total), eventsWon, losses, ties, cash };
-    }).sort((a, b) => b.eventsWon.length - a.eventsWon.length || b.score - a.score);
+    const completedEvents = [...events].filter(([, event]) => event.complete && event.years.size === 1);
+    renderSeason(seasonPanel.querySelector(".year-grid"),
+      completedEvents.filter(([, event]) => event.years.has(year)), names, "Net winnings");
 
-    for (const [index, entry] of standings.entries()) {
-      const previous = standings[index - 1];
-      entry.rank = previous?.eventsWon.length === entry.eventsWon.length && previous.score === entry.score
-        ? previous.rank : index + 1;
-    }
-
-    const grid = seasonPanel.querySelector(".year-grid");
-    grid.replaceChildren();
-    for (const { player, score, rank, eventsWon, losses, ties, cash } of standings) {
-      const card = document.createElement("article");
-      card.className = "year-stat" + (completed.length && rank === 1 ? " season-first" : "");
-      const winnings = (cash > 0 ? "+" : cash < 0 ? "−" : "") + "$" + Math.abs(cash);
-      card.innerHTML =
-        '<div class="player">' + (completed.length ? rank + '. ' : '') + player + '</div>' +
-        '<div class="total" title="Wins, losses, ties">' + [eventsWon.length, losses, ties].join("-") + '</div>' +
-        '<div class="winnings ' + (cash > 0 ? 'positive' : cash < 0 ? 'negative' : '') + '">' +
-        winnings + '</div><div class="record">Net winnings</div>';
-      if (eventsWon.length) {
-        const list = document.createElement("ul");
-        list.className = "won-events";
-        for (const name of eventsWon) {
-          const item = document.createElement("li");
-          item.textContent = name;
-          list.append(item);
-        }
-        card.append(list);
+    for (const season of archive?.querySelectorAll("[data-archive-year]") ?? []) {
+      const archiveYear = season.dataset.archiveYear;
+      const archivedEvents = new Map(completedEvents.filter(([, event]) => event.years.has(archiveYear)));
+      for (const card of season.querySelectorAll("[data-archive-payouts]")) {
+        const id = card.id.slice("archive-".length);
+        const amounts = card.dataset.archivePayouts.split(" ").map(Number);
+        const totals = Object.fromEntries(players.map((player, index) => [player, amounts[index]]));
+        names.set(id, card.querySelector(".event-title").textContent);
+        archivedEvents.set(id, { totals, standings: rank(totals) });
       }
-      const points = document.createElement("div");
-      points.className = "record payout-points";
-      points.textContent = score + " payout pts";
-      card.append(points);
-      grid.append(card);
+
+      const panel = document.createElement("section");
+      panel.className = "year-summary";
+      const title = document.createElement("h2");
+      title.className = "year-title";
+      title.id = "season-standings-" + archiveYear;
+      title.textContent = "Final Standings";
+      panel.setAttribute("aria-labelledby", title.id);
+      const grid = document.createElement("div");
+      grid.className = "year-grid";
+      panel.append(title, grid);
+      season.querySelector("summary").after(panel);
+      renderSeason(grid, [...archivedEvents], names, "Estimated net winnings");
     }
   }
 
