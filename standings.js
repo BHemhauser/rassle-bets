@@ -153,7 +153,8 @@
     const olderCards = new Map();
     if (currentEvents && archive) {
       for (const card of currentEvents.querySelectorAll(".match-card")) {
-        const id = card.querySelector("[data-payout-event]").dataset.payoutEvent;
+        const id = card.querySelector("[data-payout-event]")?.dataset.payoutEvent;
+        if (!id) continue;
         names.set(id, card.querySelector(".event-title").textContent);
         const [eventYear] = events.get(id)?.years ?? [];
         if (events.get(id)?.years.size === 1 && /^\d{4}$/.test(eventYear) && Number(eventYear) < Number(year)) {
