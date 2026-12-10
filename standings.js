@@ -107,14 +107,23 @@
         }
       }
       for (const archiveYear of [...olderCards.keys()].sort((a, b) => Number(b) - Number(a))) {
+        const existingSeason = archive.querySelector(`[data-archive-year="${archiveYear}"] .matches`);
+        if (existingSeason) {
+          existingSeason.append(...olderCards.get(archiveYear));
+          continue;
+        }
         const details = document.createElement("details");
         const summary = document.createElement("summary");
         const cards = document.createElement("div");
+        details.dataset.archiveYear = archiveYear;
         summary.textContent = archiveYear + " Season";
         cards.className = "matches";
         cards.append(...olderCards.get(archiveYear));
         details.append(summary, cards);
-        archive.append(details);
+        const nextSeason = [...archive.children].find(
+          season => Number(season.dataset.archiveYear) < Number(archiveYear)
+        );
+        archive.insertBefore(details, nextSeason ?? null);
       }
     }
 

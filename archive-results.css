@@ -1,0 +1,164 @@
+body {
+  background: var(--wash);
+}
+
+.event-header {
+  border-color: var(--theme);
+  border-top-width: 5px;
+  text-align: center;
+  padding-top: 18px;
+}
+
+.event-header::before {
+  content: none;
+}
+
+.event-header .event-logo {
+  width: auto;
+  max-width: min(100%, 440px);
+  max-height: 180px;
+}
+
+.results-nav .copy-btn,
+.match-controls .copy-btn {
+  background: #fff;
+  border-color: var(--theme);
+  color: var(--theme);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.match-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.results-title {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+}
+
+.player-card.leader {
+  background: var(--wash);
+  border-color: var(--theme);
+}
+
+.leader-badge {
+  background: var(--theme);
+  color: white;
+  border-color: var(--theme);
+}
+
+.night-heading {
+  margin: 8px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--theme);
+  color: white;
+  font-size: 1.15rem;
+}
+
+.result-match {
+  border-color: color-mix(in srgb, var(--theme) 45%, white);
+  min-width: 0;
+}
+
+.result-match > summary {
+  cursor: pointer;
+  color: var(--theme);
+  font-weight: 700;
+}
+
+.result-match > summary .match-status {
+  display: block;
+  margin: 4px 0 0 1.2em;
+  color: var(--muted);
+}
+
+.result-match[open] > summary {
+  margin-bottom: 10px;
+}
+
+.wrestler.result-won,
+.wrestler.result-won:hover {
+  background: var(--wash);
+  border-color: var(--theme);
+}
+
+.results-participants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.results-participants .wrestler {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.result-label,
+.wager-outcome {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.result-won .result-label,
+.wager-outcome.win {
+  color: var(--theme);
+}
+
+.wagers {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wagers :is(th, td) {
+  padding: 6px 4px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.wagers tbody {
+  border-top: 1px solid #d1d5db;
+}
+
+.wagers .wager-amount {
+  text-align: right;
+}
+
+.wagers .player-column { width: 16%; }
+.wagers .amount-column { width: 17%; }
+.wagers .status-column { width: 25%; }
+
+.wager-payout {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+  .results-participants {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wagers {
+    font-size: 0.8rem;
+  }
+
+  .wagers .status-column {
+    width: 29%;
+  }
+}
+
+.match-controls[hidden] {
+  display: none;
+}
