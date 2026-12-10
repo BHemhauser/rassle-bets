@@ -13,6 +13,18 @@ body {
   content: none;
 }
 
+.event-header--dark {
+  background: var(--header-background);
+}
+
+.event-header--dark .event-meta {
+  color: white;
+}
+
+.event-header .event-heading {
+  margin: 0;
+}
+
 .event-header .event-logo {
   width: auto;
   max-width: min(100%, 440px);
